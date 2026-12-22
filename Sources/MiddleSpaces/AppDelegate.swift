@@ -11,7 +11,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private lazy var eventTap = MiddleButtonEventTap(
         handler: MiddleButtonHandler(recognizer: recognizer, preferences: preferences)
     )
-    private lazy var statusMenu = StatusMenu(preferences: preferences, loginItem: LoginItem())
+    private let loginItem = LoginItem()
+    private lazy var statusMenu = StatusMenu(preferences: preferences, loginItem: loginItem)
     private var permissionTimer: Timer?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -32,6 +33,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func startListening() {
-        statusMenu.isListening = eventTap.start()
+        let isListening = eventTap.start()
+        if isListening { applyLoginDefault() }
+        statusMenu.isListening = isListening
+    }
+
+    /// If it fails, it tries again the next time the app opens.
+    private func applyLoginDefault() {
+        guard !preferences.didApplyLoginDefault, loginItem.isAvailable else { return }
+        do {
+            try loginItem.enable()
+            preferences.didApplyLoginDefault = true
+        } catch {
+            NSLog("Could not open at login: \(error.localizedDescription)")
+        }
     }
 }

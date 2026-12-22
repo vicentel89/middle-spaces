@@ -25,7 +25,8 @@ Hold the mouse wheel down and drag:
 - **One desktop at a time.** A fast swipe never throws you five desktops away. Keep holding the wheel to move on to the next one.
 - **Your middle click still works.** Click the wheel without dragging and apps get a normal middle click.
 - **Hold Control to pause.** Some apps use the wheel button themselves: in Figma, for example, dragging with it moves the canvas. Hold Control while you press the wheel and that drag goes to the app instead. It is much faster than turning the gestures off in the menu bar and on again every time. If you prefer to keep the gestures off, Control does the opposite and turns them on for that drag.
-- **Nine languages.** English, 简体中文, हिन्दी, Español, العربية, Français, Deutsch, Português and Italiano. Change it from the menu bar.
+- **Always ready.** It opens when you log in. You can turn that off in the menu bar.
+- **Nine languages.** It starts in the language of your Mac. English, 简体中文, हिन्दी, Español, العربية, Français, Deutsch, Português and Italiano. Change it from the menu bar.
 - **Private.** No accounts, no tracking and no internet connection.
 
 ## Install

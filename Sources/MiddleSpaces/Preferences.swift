@@ -7,6 +7,7 @@ final class Preferences {
         static let gesturesEnabled = "enabled"
         static let controlInverts = "ctrlInverts"
         static let language = "language"
+        static let didApplyLoginDefault = "didApplyLoginDefault"
     }
 
     private let defaults: UserDefaults
@@ -25,6 +26,12 @@ final class Preferences {
     var controlInverts: Bool {
         get { defaults.bool(forKey: Key.controlInverts) }
         set { defaults.set(newValue, forKey: Key.controlInverts) }
+    }
+
+    /// Opening at login is on by default, but only the first time, so turning it off lasts.
+    var didApplyLoginDefault: Bool {
+        get { defaults.bool(forKey: Key.didApplyLoginDefault) }
+        set { defaults.set(newValue, forKey: Key.didApplyLoginDefault) }
     }
 
     /// Follows the system until the user picks one.
