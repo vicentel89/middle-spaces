@@ -14,6 +14,7 @@ final class GestureIndicatorView: NSVisualEffectView {
 
     private let icon = NSImageView()
     private let title = NSTextField(labelWithString: "")
+    private let stack = NSStackView()
     private let gradientHost = NSView()
     private let gradient = CAGradientLayer()
 
@@ -24,6 +25,10 @@ final class GestureIndicatorView: NSVisualEffectView {
         }
         let width = (widths.max() ?? 0).rounded(.up) + Metrics.horizontalPadding
         return NSSize(width: max(Metrics.minimumWidth, width), height: Metrics.height)
+    }
+
+    override var userInterfaceLayoutDirection: NSUserInterfaceLayoutDirection {
+        didSet { stack.userInterfaceLayoutDirection = userInterfaceLayoutDirection }
     }
 
     init() {
@@ -95,7 +100,7 @@ final class GestureIndicatorView: NSVisualEffectView {
         title.font = Metrics.titleFont
         title.textColor = .white
 
-        let stack = NSStackView(views: [icon, title])
+        stack.setViews([icon, title], in: .center)
         stack.spacing = 6
         stack.translatesAutoresizingMaskIntoConstraints = false
         addSubview(stack)
