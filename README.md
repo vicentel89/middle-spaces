@@ -2,6 +2,8 @@
 
 **Mac gestures for the mouse you actually like.**
 
+![Animation of MiddleSpaces: dragging with the mouse wheel held down switches desktops, opens Mission Control and shows the windows of an app](docs/demo.gif)
+
 The Magic Mouse had a great idea: gestures belong on the mouse too, not only on the trackpad. The mouse itself is the hard part to love.
 
 MiddleSpaces keeps the idea and lets you choose the mouse. Hold the wheel, drag, and move around your Mac: switch desktops, open Mission Control, or see all the windows of an app. It works with any mouse that has a clickable wheel. It is tiny, free and open source.
