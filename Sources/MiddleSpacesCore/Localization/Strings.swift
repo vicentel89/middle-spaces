@@ -15,6 +15,7 @@ public struct Strings {
     public let gesturesEnabled: String
     public let pauseWithControl: String
     public let enableWithControl: String
+    public let showIndicator: String
     public let openAtLogin: String
     public let language: String
     public let accessibilityNeeded: String

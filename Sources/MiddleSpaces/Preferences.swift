@@ -6,6 +6,7 @@ final class Preferences {
     private enum Key {
         static let gesturesEnabled = "enabled"
         static let controlInverts = "ctrlInverts"
+        static let showsIndicator = "showsIndicator"
         static let language = "language"
         static let didApplyLoginDefault = "didApplyLoginDefault"
     }
@@ -14,7 +15,9 @@ final class Preferences {
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
-        defaults.register(defaults: [Key.gesturesEnabled: true, Key.controlInverts: true])
+        defaults.register(defaults: [
+            Key.gesturesEnabled: true, Key.controlInverts: true, Key.showsIndicator: true,
+        ])
     }
 
     var gesturesEnabled: Bool {
@@ -26,6 +29,16 @@ final class Preferences {
     var controlInverts: Bool {
         get { defaults.bool(forKey: Key.controlInverts) }
         set { defaults.set(newValue, forKey: Key.controlInverts) }
+    }
+
+    var gestureSwitch: GestureSwitch {
+        GestureSwitch(isOn: gesturesEnabled, controlInverts: controlInverts)
+    }
+
+    /// The gestures work the same without the indicator.
+    var showsIndicator: Bool {
+        get { defaults.bool(forKey: Key.showsIndicator) }
+        set { defaults.set(newValue, forKey: Key.showsIndicator) }
     }
 
     /// Opening at login is on by default, but only the first time, so turning it off lasts.

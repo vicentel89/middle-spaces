@@ -8,6 +8,11 @@ final class StatusMenu: NSObject, NSMenuDelegate {
         didSet { refresh() }
     }
 
+    /// The icon shows what a drag would do right now, and Control can change that.
+    var isControlPressed = false {
+        didSet { refreshIcon() }
+    }
+
     private let preferences: Preferences
     private let loginItem: LoginItem
     private let statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
@@ -16,6 +21,7 @@ final class StatusMenu: NSObject, NSMenuDelegate {
     private lazy var permissionItem = makeItem(#selector(openPermissionSettings))
     private lazy var gesturesItem = makeItem(#selector(toggleGestures))
     private lazy var controlItem = makeItem(#selector(toggleControl))
+    private lazy var indicatorItem = makeItem(#selector(toggleIndicator))
     private lazy var loginMenuItem = makeItem(#selector(toggleLoginItem))
     private lazy var languageItem = makeLanguageItem()
     private lazy var quitItem = NSMenuItem(title: "", action: #selector(NSApplication.terminate), keyEquivalent: "q")
@@ -38,14 +44,15 @@ final class StatusMenu: NSObject, NSMenuDelegate {
     }
 
     private func refreshIcon() {
+        let isActive = preferences.gestureSwitch.isActive(holdingControl: isControlPressed)
         let symbol: String
         if !isListening {
             symbol = "exclamationmark.triangle"
         } else {
-            symbol = preferences.gesturesEnabled ? "computermouse.fill" : "computermouse"
+            symbol = isActive ? "computermouse.fill" : "computermouse"
         }
         statusItem.button?.image = NSImage(systemSymbolName: symbol, accessibilityDescription: "MiddleSpaces")
-        statusItem.button?.appearsDisabled = isListening && !preferences.gesturesEnabled
+        statusItem.button?.appearsDisabled = isListening && !isActive
     }
 
     private func refreshTitles() {
@@ -53,6 +60,7 @@ final class StatusMenu: NSObject, NSMenuDelegate {
         gesturesItem.title = strings.gesturesEnabled
         // Control does the opposite of the current state, and the title says which.
         controlItem.title = preferences.gesturesEnabled ? strings.pauseWithControl : strings.enableWithControl
+        indicatorItem.title = strings.showIndicator
         loginMenuItem.title = strings.openAtLogin
         languageItem.title = strings.language
         quitItem.title = strings.quit
@@ -63,6 +71,7 @@ final class StatusMenu: NSObject, NSMenuDelegate {
         permissionItem.isHidden = isListening
         gesturesItem.state = preferences.gesturesEnabled ? .on : .off
         controlItem.state = preferences.controlInverts ? .on : .off
+        indicatorItem.state = preferences.showsIndicator ? .on : .off
         loginMenuItem.state = loginItem.isEnabled ? .on : .off
         for item in languageMenu.items {
             item.state = item.representedObject as? Language == preferences.language ? .on : .off
@@ -76,6 +85,11 @@ final class StatusMenu: NSObject, NSMenuDelegate {
 
     @objc private func toggleControl() {
         preferences.controlInverts.toggle()
+        refresh()
+    }
+
+    @objc private func toggleIndicator() {
+        preferences.showsIndicator.toggle()
         refresh()
     }
 
@@ -109,7 +123,7 @@ final class StatusMenu: NSObject, NSMenuDelegate {
         let menu = NSMenu()
         menu.delegate = self
         menu.items = [
-            permissionItem, gesturesItem, controlItem, .separator(),
+            permissionItem, gesturesItem, controlItem, indicatorItem, .separator(),
             loginMenuItem, languageItem, .separator(),
             quitItem,
         ]

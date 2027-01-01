@@ -13,6 +13,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     )
     private let loginItem = LoginItem()
     private lazy var statusMenu = StatusMenu(preferences: preferences, loginItem: loginItem)
+    private lazy var controlKey = ControlKeyMonitor { [weak self] isPressed in
+        self?.statusMenu.isControlPressed = isPressed
+    }
     private var permissionTimer: Timer?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -34,7 +37,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func startListening() {
         let isListening = eventTap.start()
-        if isListening { applyLoginDefault() }
+        if isListening {
+            controlKey.start()
+            applyLoginDefault()
+        }
         statusMenu.isListening = isListening
     }
 

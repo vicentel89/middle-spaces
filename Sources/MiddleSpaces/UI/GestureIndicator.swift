@@ -20,6 +20,7 @@ final class GestureIndicator: GestureFeedback {
     }
 
     func gestureDidChange(direction: Direction, action: GestureAction, progress: Double) {
+        guard preferences.showsIndicator else { return }
         if !isShown { show() }
         content.update(action: action, title: preferences.language.strings.title(for: action))
         content.fill(toward: direction, progress: progress)

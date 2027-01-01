@@ -20,10 +20,9 @@ final class MiddleButtonHandler {
     }
 
     func buttonDown(_ event: CGEvent) -> CGEvent? {
-        let isInverted = preferences.controlInverts && event.flags.contains(.maskControl)
-        let isGesture = preferences.gesturesEnabled != isInverted
-        guard isGesture else {
-            drag = .passedToApp(hidingControl: isInverted)
+        let isHoldingControl = event.flags.contains(.maskControl)
+        guard preferences.gestureSwitch.isActive(holdingControl: isHoldingControl) else {
+            drag = .passedToApp(hidingControl: preferences.controlInverts && isHoldingControl)
             return passToApp(event)
         }
         drag = .gesture
